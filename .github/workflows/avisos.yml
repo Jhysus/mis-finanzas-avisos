@@ -26,6 +26,8 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           AHEAD_MIN: '3'
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       # GitHub apaga las tareas programadas de un repositorio público tras 60 días sin cambios;
       # volver a activarla en cada corrida evita que los avisos se detengan.
       - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/avisos.yml/enable" || true
